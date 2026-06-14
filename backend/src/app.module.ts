@@ -4,6 +4,7 @@ import { mongoUri } from './config/database.config';
 import { AssetController } from './controllers/asset.controller';
 import { CategoryController } from './controllers/category.controller';
 import { CollectionController } from './controllers/collection.controller';
+import { DashboardController } from './controllers/dashboard.controller';
 import { DownloadController } from './controllers/download.controller';
 import { HealthController } from './controllers/health.controller';
 import { ReviewController } from './controllers/review.controller';
@@ -17,6 +18,7 @@ import { Tag, TagSchema } from './models/tag.schema';
 import { AssetService } from './services/asset.service';
 import { CategoryService } from './services/category.service';
 import { CollectionService } from './services/collection.service';
+import { DashboardService } from './services/dashboard.service';
 import { DownloadService } from './services/download.service';
 import { ReviewService } from './services/review.service';
 import { StorageService } from './services/storage.service';
@@ -40,8 +42,8 @@ import { ValidationMiddleware } from './middlewares/validation.middleware';
       { name: Tag.name, schema: TagSchema },
     ]),
   ],
-  controllers: [HealthController, AssetController, CategoryController, CollectionController, DownloadController, ReviewController, TagController],
-  providers: [AssetService, CategoryService, CollectionService, DownloadService, ReviewService, StorageService, TagService],
+  controllers: [HealthController, AssetController, CategoryController, CollectionController, DashboardController, DownloadController, ReviewController, TagController],
+  providers: [AssetService, CategoryService, CollectionService, DashboardService, DownloadService, ReviewService, StorageService, TagService],
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {
